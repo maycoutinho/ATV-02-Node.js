@@ -1,0 +1,26 @@
+<%- include('../partials/header.ejs') %>
+<div class="container mt-5">
+    <div class="card-post" style="max-width: 450px;">
+        <h2 class="text-center mb-4" style="color: #4b0082;">Entrar no Portal</h2>
+        
+        <% if (erro) { %>
+            <div class="alert alert-danger text-center py-2" style="font-size: 14px; border-radius: 6px;">
+                <%= erro %>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="mb-3">
+                <label class="form-label">E-mail:</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Senha:</label>
+                <input type="password" class="form-control" name="senha" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" style="background-color: #4b0082; border: none;">Entrar</button>
+            <p class="text-center mt-3">Não tem conta? <a href="/cadastrar" style="color: #ff69b4; padding: 0;">Cadastre-se aqui</a></p>
+        </form>
+    </div>
+</div>
+<%- include('../partials/footer.ejs') %>

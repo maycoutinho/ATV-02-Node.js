@@ -1,0 +1,19 @@
+<%- include('../partials/header.ejs') %>
+<div class="container mt-5">
+    <div class="card-post" style="max-width: 450px;">
+        <h2 class="text-center mb-4" style="color: #4b0082;">Criar Conta Ponyville</h2>
+        <form action="/cadastrar" method="POST">
+            <div class="mb-3">
+                <label class="form-label">E-mail:</label>
+                <input type="email" class="form-control" name="email" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Senha:</label>
+                <input type="password" class="form-control" name="senha" required>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" style="background-color: #4b0082; border: none;">Cadastrar</button>
+            <p class="text-center mt-3">Já tem uma conta? <a href="/login" style="color: #ff69b4; padding: 0;">Entrar aqui</a></p>
+        </form>
+    </div>
+</div>
+<%- include('../partials/footer.ejs') %>

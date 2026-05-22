@@ -1,0 +1,58 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/navbar.ejs') %>
+
+<div class="container mt-4">
+    <div class="card-post" style="max-width: 600px;">
+        <h2 class="titulo-sessao text-center mb-4">Alterar Dados do Pônei</h2>
+
+        <form action="/personagens/atualizar" method="POST">
+            <input type="hidden" name="id" value="<%= ponei.id %>">
+            
+            <div class="mb-3">
+                <label for="nome" class="form-label" style="color: #4b0082; font-weight: bold;">Nome do Pônei:</label>
+                <input type="text" class="form-control" id="nome" name="nome" value="<%= ponei.nome %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="tipo" class="form-label" style="color: #4b0082; font-weight: bold;">Espécie / Tipo:</label>
+                <input type="text" class="form-control" id="tipo" name="tipo" value="<%= ponei.tipo %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="elemento" class="form-label" style="color: #4b0082; font-weight: bold;">Elemento da Harmonia:</label>
+                <input type="text" class="form-control" id="elemento" name="elemento" value="<%= ponei.elemento %>" required>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" style="color: #4b0082; font-weight: bold; d-block">Foto Atual:</label>
+                <div class="mb-2">
+                    <img src="<%= ponei.imagem %>" alt="Preview" style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%; border: 2px solid #4b0082;">
+                </div>
+                <label for="fileInput" class="form-label" style="color: #4b0082; font-weight: bold;">Substituir Foto (Opcional):</label>
+                <input type="file" class="form-control" id="fileInput" accept="image/*">
+                <input type="hidden" id="imagem" name="imagem">
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success px-4" style="background-color: #4b0082; border: none;">Salvar Alterações</button>
+                <a href="/personagens" class="btn btn-secondary px-4 ms-2">Cancelar</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('fileInput').addEventListener('change', function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('imagem').value = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+
+<%- include('../partials/footer.ejs') %>

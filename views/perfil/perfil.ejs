@@ -1,0 +1,22 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/navbar.ejs') %>
+
+<section class="perfil-bg">
+    <div class="container text-center py-5">
+        <h1 class="perfil-titulo">Perfil do Usuário</h1>
+
+        <div class="avatar-container">
+            <img src="/imgs/mayra_site.jpg" alt="Foto de Perfil" class="avatar-img">
+        </div>
+
+        <h2 class="perfil-nome"><%= usuario.nome %></h2>
+        <p class="perfil-data">Conta criada em: <%= usuario.membroDesde %></p>
+
+        <div class="bio-box">
+            <h3 class="bio-label">Biografia</h3>
+            <p class="bio-texto"><%= usuario.biografia %></p>
+        </div>
+    </div>
+</section>
+
+<%- include('../partials/footer.ejs') %>

@@ -1,0 +1,45 @@
+<%- include('../partials/header.ejs') %>
+<%- include('../partials/navbar.ejs') %>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 style="color: #4b0082; font-family: 'Celestia', sans-serif;">Personagens</h2>
+        <a href="/personagens/novo" class="btn btn-primary" style="background-color: #4b0082; border: none; padding: 10px 20px;">+ Cadastrar Novo Pônei</a>
+    </div>
+
+    <table class="table table-hover mt-3">
+        <thead class="table-cabecalho">
+            <tr>
+                <th>Foto</th> 
+                <th>Nome</th>
+                <th>Espécie</th>
+                <th>Elemento da Harmonia</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+           <% if (lista && lista.length > 0) { %>
+               <% lista.forEach(ponei => { %> 
+                <tr>
+                    <td>
+                        <img src="<%= ponei.imagem %>" alt="<%= ponei.nome %>" class="img-poney">
+                    </td>
+                    <td><%= ponei.nome %></td>
+                    <td><%= ponei.tipo %></td>
+                    <td><%= ponei.elemento %></td>
+                    <td>
+                        <a href="/personagens/editar/<%= ponei.id %>" class="btn btn-warning btn-sm">Alterar</a>
+                        <a href="/personagens/deletar/<%= ponei.id %>" class="btn btn-danger btn-sm" onclick="return confirm('Deseja mesmo retirar este pônei?')">Retirar</a>
+                    </td>
+                </tr>
+                <% }) %>
+           <% } else { %>
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">Nenhum pônei cadastrado ainda. Clique no botão acima para adicionar!</td>
+            </tr>
+           <% } %>
+        </tbody>
+    </table>
+</div>
+
+<%- include('../partials/footer.ejs') %>
